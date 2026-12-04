@@ -48,16 +48,15 @@ variable (b : Basis ι R M) (c : Basis κ R M)
 def traceAux : (M →ₗ[R] M) →ₗ[R] R :=
   Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b
 
--- Can't be `simp` because it would cause a loop.
+@[simp]
 theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
     traceAux R b f = (toMatrix b b f).trace := rfl
 
 theorem traceAux_eq : traceAux R b = traceAux R c := by
   ext f
   trans (toMatrix c b id * toMatrix c c f * toMatrix b c id).trace
-  · simp [← toMatrix_comp, traceAux_def]
-  · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c,
-      traceAux_def]
+  · simp [← toMatrix_comp]
+  · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c]
 
 variable (M) in
 open scoped Classical in
