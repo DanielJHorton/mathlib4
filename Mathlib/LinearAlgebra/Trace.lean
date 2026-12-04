@@ -116,9 +116,8 @@ lemma trace_lie_mul_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 /-- The trace of an endomorphism is invariant under conjugation -/
 @[simp]
 theorem trace_conj (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
-    trace R M (↑f * g * ↑f⁻¹) = trace R M g := by
-  rw [trace_mul_comm]
-  simp
+    trace R M (f * g * f⁻¹) = trace R M g := by
+  simp [trace_mul_comm R (f * g : M →ₗ[R] M)]
 
 @[simp]
 lemma trace_lie {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (f g : Module.End R M) :
