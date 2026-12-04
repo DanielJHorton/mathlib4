@@ -103,11 +103,11 @@ theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g 
 
 lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
-  rw [LinearMap.trace_mul_comm, ← mul_assoc]
+  rw [trace_mul_comm, ← mul_assoc]
 
 lemma trace_mul_cycle' (f g h : M →ₗ[R] M) :
     trace R M (f * (g * h)) = trace R M (h * (f * g)) := by
-  rw [← mul_assoc, LinearMap.trace_mul_comm]
+  rw [← mul_assoc, trace_mul_comm]
 
 lemma trace_lie_mul_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f g h : M →ₗ[R] M) : trace R M (⁅f, g⁆ * h) = trace R M (f * ⁅g, h⁆) := by
