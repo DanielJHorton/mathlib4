@@ -69,10 +69,8 @@ open scoped Classical in
 /-- Auxiliary lemma for `trace_eq_matrix_trace`. -/
 theorem trace_eq_matrix_trace_of_finset {s : Finset M} (b : Basis s R M) (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
-  have : ∃ s : Finset M, Nonempty (Basis s R M) := ⟨s, ⟨b⟩⟩
-  rw [trace, dite_eq_left this, ← traceAux_def]
-  congr 1
-  apply traceAux_eq
+  rw [trace, dite_eq_left ⟨s, ⟨b⟩⟩, ← traceAux_def]
+  exact LinearMap.congr_fun (traceAux_eq R _ b) f
 
 theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
     trace R M f = Matrix.trace (LinearMap.toMatrix b b f) := by
