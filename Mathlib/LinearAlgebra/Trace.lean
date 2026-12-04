@@ -98,10 +98,8 @@ theorem _root_.Matrix.trace_toLin'_eq (A : Matrix ι ι R) :
 theorem trace_mul_comm (f g : M →ₗ[R] M) : trace R M (f * g) = trace R M (g * f) := by
   classical
   by_cases H : ∃ s : Finset M, Nonempty (Basis s R M)
-  · let ⟨s, ⟨b⟩⟩ := H
-    simp_rw [trace_eq_matrix_trace R b, LinearMap.toMatrix_mul]
-    apply Matrix.trace_mul_comm
-  · rw [trace, dite_eq_right H, LinearMap.zero_apply, LinearMap.zero_apply]
+  · simpa [trace_eq_matrix_trace R H.choose_spec.some, toMatrix_mul] using Matrix.trace_mul_comm _ _
+  · simp [trace, dite_eq_right H]
 
 lemma trace_mul_cycle (f g h : M →ₗ[R] M) :
     trace R M (f * g * h) = trace R M (h * f * g) := by
