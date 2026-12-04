@@ -207,27 +207,15 @@ variable (R M N P)
 
 open TensorProduct Function
 
-theorem trace_tensorProduct : compr₂ (mapBilinear (.id R) M N M N) (trace R (M ⊗ N)) =
-    compl₁₂ (lsmul R R : R →ₗ[R] R →ₗ[R] R) (trace R M) (trace R N) := by
-  apply
-    (compl₁₂_inj (show Surjective (dualTensorHom R M M) from (dualTensorHomEquiv R M M).surjective)
-        (show Surjective (dualTensorHom R N N) from (dualTensorHomEquiv R N N).surjective)).1
-  ext f m g n
-  simp only [AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
-    coe_restrictScalars, compl₁₂_apply, compr₂_apply, mapBilinear_apply,
-    trace_eq_contract_apply, contractLeft_apply, lsmul_apply, smul_eq_mul,
-    map_dualTensorHom, dualDistrib_apply]
+theorem trace_tensorProduct : (mapBilinear (.id R) M N M N).compr₂ (trace R (M ⊗ N)) =
+    (mul R R).compl₁₂ (trace R M) (trace R N) := by
+  apply (compl₁₂_inj (dualTensorHomEquiv R M M).surjective (dualTensorHomEquiv R N N).surjective).mp
+  ext; simp [map_dualTensorHom]
 
 theorem trace_comp_comm :
     compr₂ (llcomp R M N M) (trace R M) = compr₂ (llcomp R N M N).flip (trace R N) := by
-  apply
-    (compl₁₂_inj (show Surjective (dualTensorHom R N M) from (dualTensorHomEquiv R N M).surjective)
-        (show Surjective (dualTensorHom R M N) from (dualTensorHomEquiv R M N).surjective)).1
-  ext g m f n
-  simp only [AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
-    coe_restrictScalars, compl₁₂_apply, compr₂_apply, flip_apply, llcomp_apply',
-    comp_dualTensorHom, LinearMapClass.map_smul, trace_eq_contract_apply,
-    contractLeft_apply, smul_eq_mul, mul_comm]
+  apply (compl₁₂_inj (dualTensorHomEquiv R N M).surjective (dualTensorHomEquiv R M N).surjective).mp
+  ext; simp [llcomp_apply', mul_comm]
 
 variable {R M N P}
 
