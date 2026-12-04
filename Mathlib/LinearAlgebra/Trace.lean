@@ -113,11 +113,11 @@ lemma trace_lie_mul_eq {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     (f g h : M →ₗ[R] M) : trace R M (⁅f, g⁆ * h) = trace R M (f * ⁅g, h⁆) := by
   simp_rw [Ring.lie_def, sub_mul, mul_sub, map_sub, ← mul_assoc, trace_mul_cycle R f h g]
 
-/-- The trace of an endomorphism is invariant under conjugation -/
+/-- The trace of an endomorphism is invariant under conjugation by an element of `GL(M)` -/
 @[simp]
-theorem trace_conj (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+theorem trace_mul_mul_inv (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
     trace R M (f * g * f⁻¹) = trace R M g := by
-  simp [trace_mul_comm R (f * g : M →ₗ[R] M)]
+  simp [trace_mul_cycle R f g]
 
 @[simp]
 lemma trace_lie {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (f g : Module.End R M) :
