@@ -79,13 +79,13 @@ theorem trace_eq_matrix_trace (f : M →ₗ[R] M) :
 
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_toLin_eq (A : Matrix ι ι R) (b : Basis ι R M) :
-    LinearMap.trace R _ (Matrix.toLin b b A) = A.trace := by
+    trace R _ (Matrix.toLin b b A) = A.trace := by
   simp [trace_eq_matrix_trace R b]
 
 omit [DecidableEq ι] in
 variable {R} in
 @[simp] theorem _root_.Matrix.trace_mulVecLin_eq (A : Matrix ι ι R) :
-    LinearMap.trace R _ A.mulVecLin = A.trace :=
+    trace R _ A.mulVecLin = A.trace :=
   by classical exact A.trace_toLin_eq (Pi.basisFun R ι)
 
 variable {R} in
