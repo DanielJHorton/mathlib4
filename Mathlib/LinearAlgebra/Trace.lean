@@ -46,28 +46,18 @@ variable (b : Basis ι R M) (c : Basis κ R M)
 
 /-- The trace of an endomorphism given a basis. -/
 def traceAux : (M →ₗ[R] M) →ₗ[R] R :=
-  Matrix.traceLinearMap ι R R ∘ₗ ↑(LinearMap.toMatrix b b)
+  Matrix.traceLinearMap ι R R ∘ₗ LinearMap.toMatrix b b
 
 -- Can't be `simp` because it would cause a loop.
 theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
-    traceAux R b f = Matrix.trace (LinearMap.toMatrix b b f) :=
-  rfl
+    traceAux R b f = (toMatrix b b f).trace := rfl
 
-theorem traceAux_eq : traceAux R b = traceAux R c :=
-  LinearMap.ext fun f =>
-    calc
-      Matrix.trace (LinearMap.toMatrix b b f) =
-          Matrix.trace (LinearMap.toMatrix b b ((LinearMap.id.comp f).comp LinearMap.id)) := by
-        rw [LinearMap.id_comp, LinearMap.comp_id]
-      _ = Matrix.trace (LinearMap.toMatrix c b LinearMap.id * LinearMap.toMatrix c c f *
-          LinearMap.toMatrix b c LinearMap.id) := by
-        rw [LinearMap.toMatrix_comp _ c, LinearMap.toMatrix_comp _ c]
-      _ = Matrix.trace (LinearMap.toMatrix c c f * LinearMap.toMatrix b c LinearMap.id *
-          LinearMap.toMatrix c b LinearMap.id) := by
-        rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
-      _ = Matrix.trace (LinearMap.toMatrix c c ((f.comp LinearMap.id).comp LinearMap.id)) := by
-        rw [LinearMap.toMatrix_comp _ b, LinearMap.toMatrix_comp _ c]
-      _ = Matrix.trace (LinearMap.toMatrix c c f) := by rw [LinearMap.comp_id, LinearMap.comp_id]
+theorem traceAux_eq : traceAux R b = traceAux R c := by
+  ext f
+  trans Matrix.trace (toMatrix c b id * toMatrix c c f * toMatrix b c id)
+  · simp [← toMatrix_comp, traceAux_def]
+  · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c,
+      traceAux_def]
 
 variable (M) in
 open scoped Classical in
