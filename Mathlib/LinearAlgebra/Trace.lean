@@ -222,20 +222,15 @@ variable {R M N P}
 @[simp]
 theorem trace_transpose' (f : M →ₗ[R] M) :
     trace R _ (Module.Dual.transpose (R := R) f) = trace R M f := by
-  rw [← comp_apply, trace_transpose]
+  simp [← comp_apply]
 
 theorem trace_tensorProduct' (f : M →ₗ[R] M) (g : N →ₗ[R] N) :
     trace R (M ⊗ N) (map f g) = trace R M f * trace R N g := by
-  have h := LinearMap.ext_iff.1 (LinearMap.ext_iff.1 (trace_tensorProduct R M N) f) g
-  simp only [compr₂_apply, mapBilinear_apply, compl₁₂_apply, lsmul_apply,
-    smul_eq_mul] at h
-  exact h
+  simpa using congr($(trace_tensorProduct R M N) f g)
 
 theorem trace_comp_comm' (f : M →ₗ[R] N) (g : N →ₗ[R] M) :
     trace R M (g ∘ₗ f) = trace R N (f ∘ₗ g) := by
-  have h := LinearMap.ext_iff.1 (LinearMap.ext_iff.1 (trace_comp_comm R M N) g) f
-  simp only [llcomp_apply', compr₂_apply, flip_apply] at h
-  exact h
+  simpa [llcomp_apply'] using congr($(trace_comp_comm R M N) g f)
 
 @[simp]
 lemma trace_smulRight (f : M →ₗ[R] R) (x : M) :
