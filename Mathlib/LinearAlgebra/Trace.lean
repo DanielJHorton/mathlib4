@@ -256,13 +256,12 @@ lemma trace_comp_cycle' (f : M →ₗ[R] N) (g : N →ₗ[R] P) (h : P →ₗ[R]
 theorem trace_conj' (f : M →ₗ[R] M) (e : M ≃ₗ[R] N) : trace R N (e.conj f) = trace R M f := by
   classical
   by_cases hM : ∃ s : Finset M, Nonempty (Basis s R M)
-  · obtain ⟨s, ⟨b⟩⟩ := hM
+  · let b := hM.choose_spec.some
     have := Module.Finite.of_basis b
     have := (Module.free_def R M).mpr ⟨_, ⟨b⟩⟩
     have := Module.Finite.of_basis (b.map e)
     have := (Module.free_def R N).mpr ⟨_, ⟨(b.map e).reindex (e.toEquiv.image _)⟩⟩
-    rw [e.conj_apply, trace_comp_comm', ← comp_assoc, LinearEquiv.comp_coe,
-      LinearEquiv.self_trans_symm, LinearEquiv.refl_toLinearMap, id_comp]
+    simp [e.conj_apply, trace_comp_comm', ← comp_assoc]
   · rw [trace, trace, dite_eq_right hM, dite_eq_right ?_, LinearMap.zero_apply,
       LinearMap.zero_apply]
     rintro ⟨s, ⟨b⟩⟩
