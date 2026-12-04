@@ -200,6 +200,14 @@ alias trace_eq_contract_apply := trace_dualTensorHom_apply
 
 /-- When `M` is finite free, the trace of a linear map corresponds to the contraction pairing under
 the isomorphism `End(M) ≃ M* ⊗ M`. -/
+@[simp]
+theorem contractLeft_comp_dualTensorHomEquiv_symm :
+    contractLeft R M ∘ₗ (dualTensorHomEquiv R M M).symm.toLinearMap = LinearMap.trace R M := by
+  rw [← dualTensorHomEquivOfBasis_eq_dualTensorHomEquiv (Module.Free.chooseBasis R M)]
+  exact contractLeft_comp_dualTensorHomEquivOfBasis_symm _
+
+@[deprecated "Replace `trace_eq_contract' b` with
+  `(contractLeft_comp_dualTensorHomEquiv_symm b).symm`" (since := "2026-12-04")]
 theorem trace_eq_contract' :
     LinearMap.trace R M = contractLeft R M ∘ₗ (dualTensorHomEquiv R M M).symm.toLinearMap := by
   rw [← dualTensorHomEquivOfBasis_eq_dualTensorHomEquiv (Module.Free.chooseBasis R M)]
