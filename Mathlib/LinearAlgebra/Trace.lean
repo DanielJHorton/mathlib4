@@ -120,6 +120,21 @@ theorem trace_mul_mul_inv (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
   simp [trace_mul_cycle R f g]
 
 @[simp]
+theorem trace_mul_mul_inv' (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+    trace R M (f * (g * f⁻¹)) = trace R M g := by
+  simp [← mul_assoc]
+
+@[simp]
+theorem trace_inv_mul_mul (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+    trace R M (f⁻¹ * g * f) = trace R M g := by
+  simp [trace_mul_cycle]
+
+@[simp]
+theorem trace_inv_mul_mul' (g : M →ₗ[R] M) (f : (M →ₗ[R] M)ˣ) :
+    trace R M (f⁻¹ * (g * f)) = trace R M g := by
+  simp [← mul_assoc]
+
+@[simp]
 lemma trace_lie {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (f g : Module.End R M) :
     trace R M ⁅f, g⁆ = 0 := by
   simp [Ring.lie_def, trace_mul_comm]
