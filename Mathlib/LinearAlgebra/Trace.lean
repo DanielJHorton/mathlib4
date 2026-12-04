@@ -184,8 +184,11 @@ variable [Module.Free R M] [Module.Finite R M] [Module.Free R N] [Module.Finite 
 /-- When `M` is finite free, the trace of a linear map corresponds to the contraction pairing under
 the isomorphism `End(M) ≃ M* ⊗ M`. -/
 @[simp]
-theorem trace_eq_contract : LinearMap.trace R M ∘ₗ dualTensorHom R M M = contractLeft R M :=
+theorem trace_comp_dualTensorHom : LinearMap.trace R M ∘ₗ dualTensorHom R M M = contractLeft R M :=
   trace_comp_dualTensorHom_of_basis (Module.Free.chooseBasis R M)
+
+@[deprecated (since := "2026-12-04")]
+alias trace_eq_contract := trace_comp_dualTensorHom
 
 @[simp]
 theorem trace_eq_contract_apply (x : Module.Dual R M ⊗[R] M) :
