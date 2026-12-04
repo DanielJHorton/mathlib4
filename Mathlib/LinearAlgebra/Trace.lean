@@ -149,7 +149,7 @@ variable {ι : Type*}
 
 /-- The trace of a linear map corresponds to the contraction pairing under the isomorphism
 `End(M) ≃ M* ⊗ M` -/
-theorem trace_eq_contract_of_basis [Finite ι] (b : Basis ι R M) :
+theorem trace_comp_dualTensorHom_of_basis [Finite ι] (b : Basis ι R M) :
     LinearMap.trace R M ∘ₗ dualTensorHom R M M = contractLeft R M := by
   classical
   cases nonempty_fintype ι
@@ -161,11 +161,14 @@ theorem trace_eq_contract_of_basis [Finite ι] (b : Basis ι R M) :
   · simp
   · simp [Matrix.trace_single_eq_of_ne j i (1 : R) hij.symm, hij]
 
+@[deprecated (since := "2026-12-04")]
+alias trace_eq_contract_of_basis := trace_comp_dualTensorHom_of_basis
+
 /-- The trace of a linear map corresponds to the contraction pairing under the isomorphism
 `End(M) ≃ M* ⊗ M`. -/
 theorem trace_eq_contract_of_basis' [Fintype ι] [DecidableEq ι] (b : Basis ι R M) :
     LinearMap.trace R M = contractLeft R M ∘ₗ (dualTensorHomEquivOfBasis b).symm.toLinearMap := by
-  simp [LinearEquiv.eq_comp_toLinearMap_symm, trace_eq_contract_of_basis b]
+  simp [LinearEquiv.eq_comp_toLinearMap_symm, trace_comp_dualTensorHom_of_basis b]
 
 section
 variable (R M)
@@ -175,7 +178,7 @@ variable [Module.Free R M] [Module.Finite R M] [Module.Free R N] [Module.Finite 
 the isomorphism `End(M) ≃ M* ⊗ M`. -/
 @[simp]
 theorem trace_eq_contract : LinearMap.trace R M ∘ₗ dualTensorHom R M M = contractLeft R M :=
-  trace_eq_contract_of_basis (Module.Free.chooseBasis R M)
+  trace_comp_dualTensorHom_of_basis (Module.Free.chooseBasis R M)
 
 @[simp]
 theorem trace_eq_contract_apply (x : Module.Dual R M ⊗[R] M) :
