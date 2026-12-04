@@ -190,8 +190,8 @@ theorem trace_id : trace R M id = (finrank R M : R) := by
 theorem trace_transpose : trace R (Module.Dual R M) ∘ₗ Module.Dual.transpose = trace R M := by
   let e := dualTensorHomEquiv R M M
   have h : Function.Surjective e.toLinearMap := e.surjective
-  refine (cancel_right h).1 ?_
-  ext f m; simp [e]
+  apply (cancel_right (dualTensorHomEquiv R M M).surjective).mp
+  ext; simp
 
 theorem trace_prodMap :
     trace R (M × N) ∘ₗ prodMapLinear R M N M N R = coprod (trace R M) (trace R N) := by
