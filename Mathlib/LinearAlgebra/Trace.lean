@@ -54,7 +54,7 @@ theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
 
 theorem traceAux_eq : traceAux R b = traceAux R c := by
   ext f
-  trans Matrix.trace (toMatrix c b id * toMatrix c c f * toMatrix b c id)
+  trans (toMatrix c b id * toMatrix c c f * toMatrix b c id).trace
   · simp [← toMatrix_comp, traceAux_def]
   · simp [Matrix.trace_mul_comm _ (toMatrix b c id), ← Matrix.mul_assoc, ← toMatrix_comp c _ c,
       traceAux_def]
