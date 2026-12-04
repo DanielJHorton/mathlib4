@@ -46,7 +46,7 @@ variable (b : Basis ι R M) (c : Basis κ R M)
 
 /-- The trace of an endomorphism given a basis. -/
 def traceAux : (M →ₗ[R] M) →ₗ[R] R :=
-  Matrix.traceLinearMap ι R R ∘ₗ LinearMap.toMatrix b b
+  Matrix.traceLinearMap ι R R ∘ₗ toMatrix b b
 
 -- Can't be `simp` because it would cause a loop.
 theorem traceAux_def (b : Basis ι R M) (f : M →ₗ[R] M) :
